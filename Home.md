@@ -68,7 +68,7 @@ npm run build
 ## Project Structure
 
 ```
-amp-desktop/
+amp-manager/
 ├── src/                  # React frontend
 │   ├── components/       # UI components
 │   ├── pages/            # Route pages
@@ -76,7 +76,7 @@ amp-desktop/
 │   ├── context/          # React contexts
 │   ├── stores/           # Zustand state stores
 │   └── lib/              # Utilities (db, crypto)
-├── neutralino-reference.js  # Backend bridge
+├── neutralino-ref.js     # Backend bridge reference (main.js)
 ├── amp-tasks.bat         # Windows batch backend
 ├── www/                  # Static sites for local domains
 └── resources/            # Production build output
@@ -86,6 +86,7 @@ amp-desktop/
 
 See [LICENSE](../LICENSE) for details.
 
+## Wiki Plan
 
 ```
 wiki/
