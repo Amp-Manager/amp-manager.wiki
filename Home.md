@@ -1,8 +1,8 @@
 Welcome to the AMP Manager wiki!
 
-# AMP Desktop Documentation
+# AMP Manager Documentation
 
-## What is AMP Desktop?
+## What is AMP Manager Desktop?
 
 Desktop application for managing local development environments on Windows.
 
