@@ -6,7 +6,7 @@ Welcome to the AMP Manager wiki!
 
 Desktop application for managing local development environments on Windows.
 
-Built with React + Neutralino.js, AMP Desktop provides a unified interface for:
+Built with React + Neutralino.js, AMP Manager provides a unified interface for:
 - Local domain management with automatic SSL certificates
 - Docker container monitoring and control
 - Encrypted credentials and notes storage
