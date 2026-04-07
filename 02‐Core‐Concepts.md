@@ -92,7 +92,7 @@ To add a new task (e.g., `get_php_version`):
 
 ### Step 1: amp-tasks.bat
 
-Add to dispatcher (~line 30-86):
+Add to dispatcher:
 
 ```batch
 if /i "%~1"=="get_php_version" goto :GET_PHP_VERSION
