@@ -1,10 +1,8 @@
-Welcome to the AMP Manager wiki!
-
 # AMP Manager Documentation
 
-## What is AMP Manager Desktop?
+## What is AMP Manager?
 
-Desktop application for managing local development environments on Windows.
+AMP Manager is a desktop application for managing local development environments on Windows.
 
 Built with React + Neutralino.js, AMP Manager provides a unified interface for:
 - Local domain management with automatic SSL certificates
@@ -41,6 +39,10 @@ npm run build
 # Run amp-portable.exe to launch
 ```
 
+### Building the Executable
+
+The production build requires UAC elevation. See [Contributing Guide](./CONTRIBUTING.md#building-the-application) for complete build steps including the `post-build.bat` process.
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -54,8 +56,87 @@ npm run build
 
 | Document | Description |
 |----------|-------------|
+| [Getting Started - Students](./getting-started/for-students.md) | Step-by-step for beginners |
+| [Getting Started - Developers](./getting-started/for-developers.md) | Quick start for devs |
+| [How To](./how-to.md) | Common workflows and feature guides |
+| [API Reference](./api-reference.md) | Complete AMPBridge API |
+| [Component Guide](./component-guide.md) | How to create pages/components |
+| [Troubleshooting Guide](./troubleshooting-guide.md) | Visual decision trees |
+| [Glossary](./glossary.md) | Terms explained |
+| [User Interface](./user-interface.md) | UI tech stack and patterns |
 | [Architecture Overview](./architecture/README.md) | How AMP works under the hood |
 | [State Management](./architecture/state-management.md) | IndexedDB and Zustand patterns |
+| [Workflows & Deployment](./workflows.md) | SSH keys, SFTP, deployment guides |
+| [Troubleshooting](./troubleshooting.md) | Common issues and solutions |
+| [Contributing](./CONTRIBUTING.md) | Developer guide |
+| [Security & Safety Design](./security-design.md) | Why sync runs every login, defense-in-depth |
+
+---
+
+## Security Model
+
+AMP Manager implements defense-in-depth with multiple security layers:
+
+```mermaid
+flowchart TD
+    A[User Launches AMP] --> B[UAC Prompt]
+    B --> C[App Runs as Admin]
+    C --> D[NeutralinoJS Runtime]
+    D --> E[Frontend JS]
+    
+    E --> F{nativeAllowList}
+    F -->|Allowed| G[Execute Native API]
+    F -->|Blocked| H[Security Error]
+    
+    E --> I{AMP_TASKS}
+    I -->|Whitelisted| J[amp-tasks.bat]
+    I -->|Not Allowed| K[Task Error]
+    
+    J --> L[Protected Operations]
+    L --> M[Hosts File]
+    L --> N[SSL Certificates]
+    L --> O[Docker Control]
+```
+
+| Layer | Protection | Location |
+|-------|-----------|----------|
+| **UAC** | OS-level admin elevation | Windows system |
+| **nativeAllowList** | Blocks unauthorized Native API calls | `neutralino.config.json` |
+| **AMP_TASKS whitelist** | Only approved commands executable | `public/js/main.js` |
+| **Batch dispatcher** | Controlled command routing | `amp-tasks.bat` |
+
+### Why This Matters
+
+AMP Manager runs with elevated privileges (admin). If JavaScript is compromised (XSS), the allowlist prevents the attacker from calling unauthorized Neutralino APIs. The AMP_TASKS whitelist prevents arbitrary command execution.
+
+See [API Reference](../05-API-Reference) for the explicit allowlist.
+
+---
+
+## Architecture Flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant R as React UI
+    participant N as NeutralinoJS
+    participant M as main.js
+    participant B as amp-tasks.bat
+    participant D as Docker/Windows
+
+    U->>R: Click Action
+    R->>N: Neutralino.os.execCommand()
+    N->>M: Validate task (AMP_TASKS)
+    M->>B: Execute task
+    B->>D: System operation
+    D-->>B: Result
+    B-->>M: JSON output
+    M-->>N: Response
+    N-->>R: Promise resolved
+    R-->>U: UI Update
+```
+
+---
 
 ## Key Features
 
@@ -76,7 +157,6 @@ amp-manager/
 │   ├── context/          # React contexts
 │   ├── stores/           # Zustand state stores
 │   └── lib/              # Utilities (db, crypto)
-├── neutralino-ref.js     # Backend bridge reference (main.js)
 ├── amp-tasks.bat         # Windows batch backend
 ├── www/                  # Static sites for local domains
 └── resources/            # Production build output
@@ -85,35 +165,3 @@ amp-manager/
 ## License
 
 See [LICENSE](../LICENSE) for details.
-
-## Wiki Plan
-
-```
-wiki/
-├── AMP-Manager.md                    # Wiki home
-├── getting-started/
-│   ├── installation.md
-│   ├── first-stack.md
-│   └── ui-tour.md
-├── core-concepts/
-│   ├── how-it-works.md
-│   ├── docker-integration.md
-│   ├── tunneling.md
-│   └── ssl-certificates.md
-├── guides/
-│   ├── create-domain.md
-│   ├── share-tunnel.md
-│   ├── manage-databases.md
-│   └── custom-paths.md
-├── troubleshooting/
-│   ├── common-issues.md
-│   ├── windows-permissions.md
-│   └── docker-errors.md
-├── reference/
-│   ├── keyboard-shortcuts.md
-│   ├── file-structure.md
-│   └── api-endpoints.md
-└── contributing/
-    ├── development-setup.md
-    └── style-guide.md
-```
