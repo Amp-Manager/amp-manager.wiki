@@ -49,18 +49,18 @@ The custom types provide IDE autocomplete for:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     AMP MANAGER STACK                        │
+│                     AMP MANAGER STACK                       │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│   ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
-│   │   React     │    │  Neutralino │    │   Windows    │  │
-│   │   Frontend  │◄──►│     JS       │◄──►│   Batch      │  │
-│   │   (Vite)    │    │   Runtime    │    │  (amp-tasks)│  │
-│   └─────────────┘    └─────────────┘    └─────────────┘  │
+│   ┌─────────────┐    ┌─────────────┐     ┌─────────────┐    │
+│   │   React     │    │  Neutralino │     │   Windows   │    │
+│   │   Frontend  │◄──►│     JS       │◄──►│   Batch     │    │
+│   │   (Vite)    │    │   Runtime    │    │  (amp-tasks)│    │
+│   └─────────────┘    └─────────────┘     └─────────────┘    │
 │        │                   │                   │            │
 │        ▼                   ▼                   ▼            │
-│   IndexedDB ◄───────── window.AMP ◄───────────► OS         │
-│   (idb)            (Native Bridge)           (Hosts, SSL)  │
+│   IndexedDB ◄───────── window.AMP ◄───────────► OS          │
+│   (idb)            (Native Bridge)           (Hosts, SSL)   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
