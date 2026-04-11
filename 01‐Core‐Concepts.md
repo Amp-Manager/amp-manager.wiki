@@ -1,14 +1,16 @@
 # Core Concepts
 
-- How it works
-- AMPBridge Service
-- Docker integration
-- Data Flow
-- Key Directories
+## How it works
 
-## Architecture Overview
+## Docker integration
 
-### High-Level Architecture
+## Tunneling
+
+## SSL certificates
+
+# Architecture Overview
+
+## High-Level Architecture
 
 AMP Desktop uses a three-layer architecture:
 
