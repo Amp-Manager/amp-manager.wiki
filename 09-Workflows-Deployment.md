@@ -1,8 +1,8 @@
 # Workflows & Deployment
 
 AMP Manager's Workflow feature enables bi-directional automation:
-- **Push**: Local site → Remote server (git/SFTP)
-- **Pull**: Remote repo → Local site (git clone)
+- **Push**: Local site Ã¢â â Remote server (git/SFTP)
+- **Pull**: Remote repo Ã¢â â Local site (git clone)
 
 ---
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Bi-Directional Workflows
 
-### Push: Local → Remote
+### Push: Local Ã¢â â Remote
 
 ```mermaid
 sequenceDiagram
@@ -63,7 +63,7 @@ sequenceDiagram
 - Upload files via SFTP
 - Trigger CI/CD pipelines
 
-### Pull: Remote → Local
+### Pull: Remote Ã¢â â Local
 
 ```mermaid
 sequenceDiagram
@@ -99,15 +99,15 @@ AMP Manager automatically generates an SSH key pair when you first log in. This 
 ## Which Key Do I Share?
 
 Always the **public key** (ends in `.pub`).  
-Never share the **private key** — it stays on your machine.
+Never share the **private key** Ã¢â¬â it stays on your machine.
 
 ### Why Does This Work?
 
-SSH uses "asymmetric cryptography": what the public key encrypts, only the private key can decrypt. The server sends a challenge encrypted with your public key; your private key solves it. The server never sees your private key — it just verifies the answer.
+SSH uses "asymmetric cryptography": what the public key encrypts, only the private key can decrypt. The server sends a challenge encrypted with your public key; your private key solves it. The server never sees your private key Ã¢â¬â it just verifies the answer.
 
 ### Simple Explanation
 
-> "Imagine you have a secret handshake. The public key is like a video of someone else doing their half of the handshake. The private key is your half. When you connect, the server shows you the video (public key), and you complete the handshake with your secret move (private key). The server sees the full handshake works — but never learns your secret move."
+> "Imagine you have a secret handshake. The public key is like a video of someone else doing their half of the handshake. The private key is your half. When you connect, the server shows you the video (public key), and you complete the handshake with your secret move (private key). The server sees the full handshake works Ã¢â¬â but never learns your secret move."
 
 ---
 
@@ -127,7 +127,7 @@ SSH uses "asymmetric cryptography": what the public key encrypts, only the priva
 1. Go to **Workflows**
 2. Click **+ New Workflow**
 3. Add **Source Node**: Select your local domain
-4. Add **Action Node** → Type: `sftp_sync`
+4. Add **Action Node** Ã¢â â Type: `sftp_sync`
    - Host: `your-server.com`
    - Credential: Select your SSH key
    - Remote Path: `/var/www/html`
@@ -135,7 +135,7 @@ SSH uses "asymmetric cryptography": what the public key encrypts, only the priva
 
 ```mermaid
 flowchart LR
-    subgraph Push["PUSH: Local → Remote"]
+    subgraph Push["PUSH: Local Ã¢â â Remote"]
         S[myproject.local] --> A[Action: SFTP]
         A --> T[server.com:/var/www]
     end
@@ -149,14 +149,14 @@ flowchart LR
 1. Go to **Workflows**
 2. Click **+ New Workflow**
 3. Add **Source Node**: Type: `remote`, URL: `git@github.com:user/repo.git`
-4. Add **Action Node** → Type: `git_clone`
+4. Add **Action Node** Ã¢â â Type: `git_clone`
    - Branch: `main` (or leave blank)
-5. Add **Target Node** → Type: `local`, Domain: Select local domain
+5. Add **Target Node** Ã¢â â Type: `local`, Domain: Select local domain
 6. Click **Run**
 
 ```mermaid
 flowchart LR
-    subgraph Pull["PULL: Remote → Local"]
+    subgraph Pull["PULL: Remote Ã¢â â Local"]
         S[git@github.com:user/repo.git] --> A[Action: Git Clone]
         A --> T[myproject.local]
     end
@@ -168,14 +168,14 @@ flowchart LR
 ### Git Push to Remote
 
 1. Add **Source Node**: Select local domain
-2. Add **Action Node** → Type: `git_push`
+2. Add **Action Node** Ã¢â â Type: `git_push`
    - Branch: `main`
-3. Add **Target Node** → Type: `git`, Remote: `origin`
+3. Add **Target Node** Ã¢â â Type: `git`, Remote: `origin`
 
 ### Git Pull from Remote
 
 1. Add **Source Node**: Select local domain
-2. Add **Action Node** → Type: `git_pull`
+2. Add **Action Node** Ã¢â â Type: `git_pull`
    - Branch: `main`
 3. Domain context is used automatically
 
@@ -213,7 +213,7 @@ AMP Manager's Credentials Vault securely stores SSH keys, passwords, and API tok
 
 ```mermaid
 flowchart TB
-    subgraph Storage["IndexedDB (Encrypted)"]
+    subgraph Storage["JSON Files (Encrypted)"]
         C1[SSH Keys]
         C2[Passwords]
         C3[API Tokens]
@@ -244,14 +244,14 @@ flowchart TB
 sequenceDiagram
     participant U as User
     participant K as Session Key
-    participant DB as IndexedDB
+    participant JSON as JSON Files
     
     U->>K: Login (password)
     K->>K: Derive AES key (PBKDF2)
-    K->>DB: Encrypt credential
-    DB->>DB: Store encrypted blob
+    K->>JSON: Encrypt credential
+    JSON->>JSON: Store encrypted blob
     
-    Note over DB: Only decrypted when<br/>session key is valid
+    Note over JSON: Only decrypted when<br/>session key is valid
 ```
 
 ### Adding a Credential
@@ -289,14 +289,14 @@ When creating SFTP actions in workflows:
 
 ### GitHub / GitLab
 
-1. Go to your repository **Settings** → **Deploy keys**
+1. Go to your repository **Settings** Ã¢â â **Deploy keys**
 2. Click **Add deploy key**
 3. Paste your public key
 4. Check **Allow write access** if you need push access
 
 ### Vercel / Netlify / Railway / Render
 
-1. Go to **Account Settings** → **SSH Keys**
+1. Go to **Account Settings** Ã¢â â **SSH Keys**
 2. Add your public key
 3. Or use **Git Integration** with deploy keys
 
@@ -311,7 +311,7 @@ chmod 600 ~/.ssh/authorized_keys
 ### Shared Hosting (cPanel)
 
 1. Log into cPanel
-2. Go to **SSH Access** → **Manage SSH Keys**
+2. Go to **SSH Access** Ã¢â â **Manage SSH Keys**
 3. Click **Import Key** or **Paste** your public key
 4. Click **Authorize**
 
@@ -343,10 +343,10 @@ AMP Manager supports SFTP workflows for uploading files to servers.
 
 | Platform | SFTP Support | Notes |
 |----------|--------------|-------|
-| Any VPS | ✅ Yes | DigitalOcean, Linode, AWS EC2 |
-| Shared Hosting | ✅ Yes | Most cPanel hosts |
-| Managed WordPress | ⚠️ Varies | Check with provider |
-| PaaS (Vercel, Heroku) | ❌ No | Use Git deploy instead |
+| Any VPS | Ã¢Åâ¦ Yes | DigitalOcean, Linode, AWS EC2 |
+| Shared Hosting | Ã¢Åâ¦ Yes | Most cPanel hosts |
+| Managed WordPress | –Â —¸Â Varies | Check with provider |
+| PaaS (Vercel, Heroku) | Ã¢ÂÅ No | Use Git deploy instead |
 
 ---
 
@@ -367,7 +367,7 @@ AMP Manager supports SFTP workflows for uploading files to servers.
 ### AMP SSH Key Missing
 
 If key was deleted, regenerate it:
-1. Go to **Settings** → **SSH Key**
+1. Go to **Settings** Ã¢â â **SSH Key**
 2. Click **Regenerate Key**
 3. Update public key on all servers
 

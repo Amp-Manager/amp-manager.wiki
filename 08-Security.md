@@ -26,7 +26,7 @@ flowchart TD
     B --> C[Env Status]
     C --> D[CA Status]
     D --> E[Scan Domains]
-    E --> F[Sync to IndexedDB]
+    E --> F[Sync to data/ folder]
     F --> G[Dashboard Ready]
 ```
 
@@ -47,7 +47,7 @@ Caching would be faster, but students wouldn't notice:
 
 **What it does:**
 - Copies clean versions of essential config files
-- Stores in IndexedDB (encrypted)
+- Stores in `users/` folder (encrypted)
 
 **Why:**
 - If student breaks `angie.conf`, they can restore from factory backup
@@ -79,8 +79,8 @@ Caching would be faster, but students wouldn't notice:
 - Catches missing tools before they cause issues
 
 **Toast Messages:**
-- Docker not running → "Open Docker Desktop to manage your local sites"
-- CA missing → "Install CA in Settings to enable SSL"
+- Docker not running Ã¢â â "Open Docker Desktop to manage your local sites"
+- CA missing Ã¢â â "Install CA in Settings to enable SSL"
 
 ---
 
@@ -108,22 +108,21 @@ Caching would be faster, but students wouldn't notice:
 - Validates SSL certificates exist
 
 **Why:**
-- Syncs current system state to IndexedDB
+- Syncs current system state to users/ folder
 - Shows domain health on dashboard
 - Catches orphaned domains (deleted files but still in hosts)
 
 ---
 
-### Step 5: Sync to IndexedDB
+### Step 5: Sync to JSON Files
 
 **What it does:**
-- Updates all domain statuses
-- Removes orphaned entries
-- Stores last sync timestamp
-
-**Why:**
-- IndexedDB is the single source of truth for the UI
+- Updates all domain statuses in `users/user_{username}/domain_status.json`
+- Updates sites in `users/user_{username}/sites.json`
+- Stores last sync timestamp in `users/user_{username}/settings.json`
+- JSON files in users/ folder are the single source of truth for the UI
 - Ensures dashboard shows accurate information
+- Persists across app restarts
 
 ---
 
@@ -178,20 +177,49 @@ AMP runs with elevated privileges (admin rights from UAC). If JavaScript is comp
 
 ## Data Persistence
 
-### IndexedDB
+### JSON File Storage (users/ folder)
 
-All user data is stored in IndexedDB:
-- `AmpManagerDB_{username}` - per-user database
-- Encrypted credentials using Web Crypto API
-- Persists between sessions
+All user data is stored in the `users/` folder. Path uses prefix `user_` to avoid conflicts with MariaDB databases:
 
-### Where IndexedDB Lives
+| File | Content | Encrypted? |
+|------|---------|-----------|
+| `users/user_{username}/user.json` | User auth (salt + validation token) | No |
+| `users/user_{username}/sites.json` | Domain configurations | No |
+| `users/user_{username}/tags.json` | Tags | No |
+| `users/user_{username}/tunnels.json` | Active tunnels | No |
+| `users/user_{username}/activity_logs.json` | Activity history | No |
+| `users/user_{username}/domain_status.json` | Domain health status | No |
+| `users/user_{username}/databases.json` | Database metadata | No |
+| `users/user_{username}/databases_cache.json` | Database cache | No |
+| `users/user_{username}/notes.json` | Notes | Ã¢Åâ¦ YES |
+| `users/user_{username}/credentials.json` | Credentials | Ã¢Åâ¦ YES |
+| `users/user_{username}/settings.json` | User settings | Ã¢Åâ¦ YES |
+| `users/user_{username}/workflows.json` | Workflows | Ã¢Åâ¦ YES |
+| `users/user_{username}/site_configs.json` | Config backups | Ã¢Åâ¦ YES |
+| `config.json` | App settings (lastUser only) | No |
 
-| Browser | Location |
-|---------|----------|
-| Chrome | `%LOCALAPPDATA%\Google\Chrome\User Data\Default\IndexedDB` |
-| Edge | `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\IndexedDB` |
-| Firefox | `%APPDATA%\Mozilla\Firefox\Profiles\*\webappsstore.sqlite` |
+### Why JSON Files?
+
+- **Visible** - Students can see their data with any text editor
+- **Persistent** - Survives app restarts (stored in app folder)
+- **Portable** - Easy to backup (copy `users/` folder)
+- **Secure** - Sensitive data encrypted with AES-256-GCM
+
+### Security: Encryption
+
+| Feature | Implementation |
+|---------|---------------|
+| Algorithm | AES-256-GCM |
+| Key Derivation | PBKDF2 (310,000 iterations) |
+| Salt | Random 16 bytes per user |
+| IV | Random 12 bytes per encryption |
+
+### Where Data Lives
+
+| Component | Location |
+|-----------|----------|
+| App folder | `AMP-Manager/users/` (Neutralino's app data path) |
+| Neutralino storage | `AMP-Manager/.storage/` (for small settings) |
 
 ---
 
@@ -199,15 +227,40 @@ All user data is stored in IndexedDB:
 
 ### Built-in Backup
 
-Located in **Settings → Backup/Restore**:
-- **Export:** All IndexedDB stores → JSON file
-- **Import:** JSON → merges with existing data
+Located in **Settings Ã¢â â Backup/Restore**:
+- **Export:** Copies `users/` folder to ZIP file
+- **Import:** Restores from backup ZIP
 
 ### Factory Restore
 
-Located in **Docker → Config Recovery**:
+Located in **Docker Ã¢â â Config Recovery**:
 - **Factory:** Original config files from Step 1
 - **Snapshots:** Manual backups before destructive operations
+
+---
+
+## Complete Data Deletion
+
+### Delete All Data Function
+
+AMP Manager provides a complete data wipe function for testing or reset scenarios:
+
+**Function:** `deleteUserData(username)` in `src/lib/db.ts`
+
+**What it deletes:**
+- IndexedDB (legacy cleanup)
+- User-specific JSON files: `{username}.json`, `settings_{user}.json`, `tunnels_{user}.json`, `activity_logs_{user}.json`, `credentials_{user}.json`, `notes_{user}.json`
+- Global JSON files: `sites.json`, `tags.json`, `site_configs.json`, `workflows.json`, `domain_status.json`
+- Updates `config.json` to clear `lastUser`
+
+**Location in UI:** Settings Ã¢â â Dangerous Zone Ã¢â â "Delete All Data"
+
+**Use cases:**
+- Complete app reset for fresh start
+- Testing clean installation scenarios
+- User wants to remove all data before giving away device
+
+**Warning:** This action cannot be undone. All user data, domains, credentials, and settings will be permanently deleted.
 
 ---
 

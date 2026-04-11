@@ -34,9 +34,9 @@ graph LR
 
 ```
 index.html
-    └── src/main.tsx (Neutralino detection + mock fallback)
-            └── src/App.tsx (Router + Providers)
-                    └── Pages (Dashboard, Domains, Docker, etc.)
+    Ã¢ââÃ¢ââ¬Ã¢ââ¬ src/main.tsx (Neutralino detection + mock fallback)
+            Ã¢ââÃ¢ââ¬Ã¢ââ¬ src/App.tsx (Router + Providers)
+                    Ã¢ââÃ¢ââ¬Ã¢ââ¬ Pages (Dashboard, Domains, Docker, etc.)
 ```
 
 **Key**: `src/main.tsx` detects if running in Neutralino. If not, it creates a mock `window.AMP` object so the UI works in browser for development.
@@ -193,4 +193,4 @@ Each step:
 
 ## Next Steps
 
-- [State Management](./state-management.md) - IndexedDB and Zustand patterns
+- [State Management](./03Ã¢â¬ÂState-Management.md) - JSON file storage and Zustand patterns

@@ -31,11 +31,11 @@ flowchart LR
 
 ### How to Use Tags
 
-1. **Create a domain** → Add tag "clientA"
-2. **Create a database** → Add tag "clientA"  
-3. **Add notes** → Add tag "clientA"
-4. **Save credentials** → Add tag "clientA"
-5. **Build workflows** → Add tag "clientA"
+1. **Create a domain** Ã¢â â Add tag "clientA"
+2. **Create a database** Ã¢â â Add tag "clientA"  
+3. **Add notes** Ã¢â â Add tag "clientA"
+4. **Save credentials** Ã¢â â Add tag "clientA"
+5. **Build workflows** Ã¢â â Add tag "clientA"
 
 Now when you search in the **Command Palette** (Ctrl+K), type "clientA" to see all items related to that project!
 
@@ -45,7 +45,7 @@ Now when you search in the **Command Palette** (Ctrl+K), type "clientA" to see a
 
 ### Step 1: Create Root CA
 
-1. Go to **Settings** → **Certificates**
+1. Go to **Settings** Ã¢â â **Certificates**
 2. Click **Create Root CA** (if not exists)
 3. Accept the Windows security prompt
 
@@ -97,7 +97,7 @@ Your application connects using:
 
 ### Step 3: Connect with External Tool
 
-1. Go to **Settings** → **Database Tool**
+1. Go to **Settings** Ã¢â â **Database Tool**
 2. Configure your tool path (e.g., phpMyAdmin, DBeaver)
 3. Or use the built-in connection string
 
@@ -116,7 +116,7 @@ Your application connects using:
 5. Add a **Target Node**:
    - Type: `local`
    - Domain: (select your domain)
-6. Click **Save** → **Run**
+6. Click **Save** Ã¢â â **Run**
 
 ### SFTP Deploy Workflow
 
@@ -127,7 +127,7 @@ Your application connects using:
    - Username: `root`
    - Credential: (select your SSH key)
    - Remote Path: `/var/www/html`
-3. Click **Save** → **Run**
+3. Click **Save** Ã¢â â **Run**
 
 ---
 
@@ -221,7 +221,7 @@ flowchart LR
 4. Requests route back through SSH tunnel to Angie
 5. Angie serves the correct domain based on the Host header
 
-This lets you share your local development with students, mentors, or colleagues instantly—no deployment needed.
+This lets you share your local development with students, mentors, or colleagues instantlyÃ¢â¬âno deployment needed.
 
 ### Supported Services
 
@@ -249,7 +249,7 @@ The simplest option - no setup required. The service assigns a random subdomain 
 ```bash
 ssh -R 80:{domain}:8080 nokey@localhost.run
 # Example: ssh -R 80:myproject.local:8080 nokey@localhost.run
-# → https://{random}.localhost.run
+# Ã¢â â https://{random}.localhost.run
 ```
 
 - **Setup**: None - works out of the box
@@ -311,7 +311,7 @@ Similar to localhost.run but allows custom subdomain names.
 ```bash
 ssh -R {name}:80:{domain}:8080 serveo.net
 # Example: ssh -R myproject:80:myproject.local:8080 serveo.net
-# → https://myproject.serveousercontent.com
+# Ã¢â â https://myproject.serveousercontent.com
 ```
 
 - **Setup**: None - works out of the box
@@ -328,7 +328,7 @@ Requires a free account and token from localtonet.com. The service provides a us
 ```bash
 ssh -p 223 -R {name}:80:{domain}:8080 YOUR_TOKEN@localto.net
 # Example: ssh -p 223 -R myproject:80:myproject.local:8080 mytoken@localto.net
-# → https://myproject.localto.net
+# Ã¢â â https://myproject.localto.net
 ```
 
 - **Setup**: Create free account at localtonet.com, generate token in dashboard
@@ -339,8 +339,8 @@ ssh -p 223 -R {name}:80:{domain}:8080 YOUR_TOKEN@localto.net
 **Getting your token:**
 1. Visit [localtonet.com/register](https://localtonet.com/register) to create an account
 2. Log in to the [Dashboard](https://localtonet.com/dashboard)
-3. Go to **Tunnels → New Tunnel** → Select *HTTP*
-4. Click **Settings** → **SSH Command** to get your one-liner
+3. Go to **Tunnels Ã¢â â New Tunnel** Ã¢â â Select *HTTP*
+4. Click **Settings** Ã¢â â **SSH Command** to get your one-liner
 5. Copy the token portion (before `@`) and add to Credentials in AMP Manager
 
 **Reference:** See [Localtonet Zero-Install SSH Docs](https://localtonet.com/documents/zero-install-ssh) for more details.
@@ -369,7 +369,7 @@ APP_URL=https://myproject.localto.net
 
 ### Setup Steps
 
-1. Go to **Settings** → **Tunnel Services**
+1. Go to **Settings** Ã¢â â **Tunnel Services**
 2. Enable your preferred tunnel provider
 3. For Localtonet: Add your token to Credentials
 4. Open domain details and click **Start Tunnel**
@@ -414,7 +414,7 @@ ngrok http myproject.local:8080
 
 ### Export Data
 
-1. Go to **Settings** → **Backup & Restore**
+1. Go to **Settings** Ã¢â â **Backup & Restore**
 2. Click **Export Data**
 3. Choose what to include:
    - Sites, notes, credentials, workflows, tags
@@ -463,8 +463,8 @@ AMP modifies system files:
 | Create database | Databases | + Add Database |
 | Add note | Notes | + New Note |
 | Save credential | Credentials | + Add Credential |
-| Deploy code | Workflows | New → Run |
-| SSL issue | Settings → Certificates | Regenerate |
+| Deploy code | Workflows | New Ã¢â â Run |
+| SSL issue | Settings Ã¢â â Certificates | Regenerate |
 | Docker issue | Docker | Start All |
 | Search everything | Command Palette | Ctrl+K |
 

@@ -22,8 +22,8 @@ A security certificate that enables HTTPS (secure connections). It proves your s
 
 **Visual:**
 ```
-http://mysite.local    →  Unsecure (red warning)
-https://mysite.local   →  Secure (green lock)
+http://mysite.local    Ã¢â â  Unsecure (red warning)
+https://mysite.local   Ã¢â â  Secure (green lock)
 ```
 
 ---
@@ -86,7 +86,7 @@ A stored username/password or SSH key for external services.
 - API Keys
 - Database passwords
 
-**Stored:** Encrypted in IndexedDB
+**Stored:** Encrypted in JSON files (`data/credentials_{user}.json`)
 
 ---
 
@@ -99,6 +99,8 @@ A text note in AMP, optionally encrypted for sensitive information.
 - Tag with sites
 - Rich markdown support
 
+**Stored:** Encrypted in JSON files (`data/notes_{user}.json`)
+
 ---
 
 ### Tag
@@ -107,20 +109,34 @@ A label you can add to sites, notes, databases for organization.
 
 **Example:** `["portfolio", "client-work", "testing"]`
 
+**Stored:** JSON file (`data/tags.json`)
+
 ---
 
 ## Technical Terms
 
-### IndexedDB
+### JSON Storage
 
-A browser-based database for storing user data persistently.
+AMP Manager's primary storage system using JSON files in the `users/` folder (path: `users/user_{username}/`).
 
 **Used in AMP for:**
-- Sites
-- Notes (encrypted)
-- Credentials (encrypted)
-- Workflows
-- Settings
+- Sites (`users/user_{username}/sites.json`)
+- Notes (`users/user_{username}/notes.json`) - encrypted
+- Credentials (`users/user_{username}/credentials.json`) - encrypted
+- Workflows (`users/user_{username}/workflows.json`) - encrypted
+- Settings (`users/user_{username}/settings.json`) - encrypted
+- Site configs (`users/user_{username}/site_configs.json`) - encrypted
+- Domain status (`users/user_{username}/domain_status.json`)
+- Activity logs (`users/user_{username}/activity_logs.json`)
+- Tags (`users/user_{username}/tags.json`)
+- Tunnels (`users/user_{username}/tunnels.json`)
+- Databases (`users/user_{username}/databases.json`)
+
+### IndexedDB (Deprecated)
+
+Previously used for persistent storage. Now replaced by JSON files.
+
+**Migration:** All IndexedDB data has been migrated to JSON files in the `users/` folder.
 
 ---
 
@@ -256,7 +272,7 @@ A security setting in Neutralino that controls which APIs JavaScript can call.
 | Container | Isolated service | [for-students.md](./getting-started/for-students.md) |
 | Workflow | Automation tool | [workflows.md](./workflows.md) |
 | Credential | Saved auth data | [workflows.md](./workflows.md) |
-| IndexedDB | Browser database | [state-management.md](./architecture/state-management.md) |
+| JSON Storage | File-based persistence | [state-management.md](./03Ã¢â¬ÂState-Management.md) |
 | Neutralino | Desktop runtime | [for-developers.md](./getting-started/for-developers.md) |
 
 ---

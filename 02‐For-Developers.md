@@ -23,7 +23,8 @@ npm run build
 
 # Build Windows executable
 npm run build:app
-```
+
+> –Â —¸Â **IMPORTANT**: After `npm run build:app`, you **MUST** run `post-build.bat` to apply the UAC manifest. Without this, the app runs without admin privileges.
 
 ---
 
@@ -48,21 +49,21 @@ The custom types provide IDE autocomplete for:
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     AMP MANAGER STACK                        │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│   ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
-│   │   React     │    │  Neutralino │    │   Windows    │  │
-│   │   Frontend  │◄──►│     JS       │◄──►│   Batch      │  │
-│   │   (Vite)    │    │   Runtime    │    │  (amp-tasks)│  │
-│   └─────────────┘    └─────────────┘    └─────────────┘  │
-│        │                   │                   │            │
-│        ▼                   ▼                   ▼            │
-│   IndexedDB ◄───────── window.AMP ◄───────────► OS         │
-│   (idb)            (Native Bridge)           (Hosts, SSL)  │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂ
+Ã¢ââ                     AMP MANAGER STACK                        Ã¢ââ
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂ¤
+Ã¢ââ                                                             Ã¢ââ
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂ    Ã¢âÅÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂ    Ã¢âÅÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂ  Ã¢ââ
+Ã¢ââ   Ã¢ââ   React     Ã¢ââ    Ã¢ââ  Neutralino Ã¢ââ    Ã¢ââ   Windows    Ã¢ââ  Ã¢ââ
+Ã¢ââ   Ã¢ââ   Frontend  Ã¢ââÃ¢ââÃ¢ââ¬Ã¢ââ¬Ã¢âÂºÃ¢ââ     JS       Ã¢ââÃ¢ââÃ¢ââ¬Ã¢ââ¬Ã¢âÂºÃ¢ââ   Batch      Ã¢ââ  Ã¢ââ
+Ã¢ââ   Ã¢ââ   (Vite)    Ã¢ââ    Ã¢ââ   Runtime    Ã¢ââ    Ã¢ââ  (amp-tasks)Ã¢ââ  Ã¢ââ
+Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âË    Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âË    Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âË  Ã¢ââ
+Ã¢ââ        Ã¢ââ                   Ã¢ââ                   Ã¢ââ            Ã¢ââ
+Ã¢ââ        Ã¢âÂ¼                   Ã¢âÂ¼                   Ã¢âÂ¼            Ã¢ââ
+Ã¢ââ   JSON Files Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬ window.AMP Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âÂº OS         Ã¢ââ
+Ã¢ââ   (data/)           (Native Bridge)           (Hosts, SSL)  Ã¢ââ
+Ã¢ââ                                                             Ã¢ââ
+Ã¢ââÃ¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢ââ¬Ã¢âË
 ```
 
 ### Key Files
@@ -70,7 +71,7 @@ The custom types provide IDE autocomplete for:
 | File | Purpose |
 |------|---------|
 | `src/services/AMPBridge.ts` | Central hub for all backend calls |
-| `src/lib/db.ts` | IndexedDB schema and operations |
+| `src/lib/db.ts` | JSON storage functions |
 | `resources/js/main.js` | Frontend bridge, validates tasks |
 | `src/types/neutralino.d.ts` | TypeScript types for Neutralino API |
 | `src/types/amp.d.ts` | TypeScript types for AMP API |
@@ -101,32 +102,37 @@ sequenceDiagram
     B-->>A: project_root
     A->>B: listDomains(), scanDomains()
     B-->>A: domains[]
-    A->>R: Save to IndexedDB
+    A->>R: Save to JSON files
 ```
 
-**Why sync runs every login:** See [security-design.md](../security-design.md)
+**Why sync runs every login:** See [Security](./08-Security.md)
 
-### 2. IndexedDB + Encryption
+### 2. JSON Storage + Encryption
 
-All user data is stored in IndexedDB with encryption:
+All user data is stored in JSON files in `users/user_{username}/` with selective encryption:
 
 ```typescript
-// User content (encrypted)
-- sites
-- notes (optional encryption)
-- credentials (always encrypted)
-- workflows
+// Sensitive files (encrypted with user's AES key)
+- notes (users/user_{username}/notes.json)
+- credentials (users/user_{username}/credentials.json) 
+- settings (users/user_{username}/settings.json)
+- workflows (users/user_{username}/workflows.json)
+- site_configs (users/user_{username}/site_configs.json)
 
-// System data (plain)
-- settings
-- domain_status
-- activity_logs
-- config_backups
+// Plain files (no encryption)
+- sites (users/user_{username}/sites.json)
+- tags (users/user_{username}/tags.json)
+- tunnels (users/user_{username}/tunnels.json)
+- activity_logs (users/user_{username}/activity_logs.json)
+- domain_status (users/user_{username}/domain_status.json)
+- databases (users/user_{username}/databases.json)
+- databases_cache (users/user_{username}/databases_cache.json)
+- user (users/user_{username}/user.json) - salt + validation token only
 ```
 
 **Encryption flow:**
 ```
-Password → PBKDF2 → AES Key → Encrypt → IndexedDB
+Password Ã¢â â PBKDF2 Ã¢â â AES Key Ã¢â â Encrypt Ã¢â â JSON Files
 ```
 
 ### 3. Service Layer Pattern
@@ -249,20 +255,20 @@ Before submitting a PR:
 
 ```
 src/
-├── components/       # Reusable UI components
-│   ├── layout/       # Layout (Sidebar, Layout)
-│   ├── domains/      # Domain-related components
-│   ├── databases/    # Database components
-│   ├── settings/     # Settings panels
-│   ├── workflow/     # Workflow editor
-│   └── notes/        # Notes components
-├── pages/            # Route pages
-├── services/         # Business logic (AMPBridge, DatabaseService)
-├── context/          # React contexts (Auth, Sync)
-├── hooks/            # Custom hooks (useProjectSync)
-├── stores/           # Zustand stores
-├── lib/              # Utilities (db, crypto)
-└── types/            # TypeScript definitions
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ components/       # Reusable UI components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ layout/       # Layout (Sidebar, Layout)
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ domains/      # Domain-related components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ databases/    # Database components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ settings/     # Settings panels
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ workflow/     # Workflow editor
+Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ notes/        # Notes components
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ pages/            # Route pages
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ services/         # Business logic (AMPBridge, DatabaseService)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ context/          # React contexts (Auth, Sync)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ hooks/            # Custom hooks (useProjectSync)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ stores/           # Zustand stores
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ lib/              # Utilities (db, crypto)
+Ã¢ââÃ¢ââ¬Ã¢ââ¬ types/            # TypeScript definitions
 ```
 
 ---

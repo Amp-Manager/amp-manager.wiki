@@ -1,167 +1,142 @@
-# AMP Manager Documentation
+# AMP Manager
 
-## What is AMP Manager?
+Desktop app for local development. Docker-based stack with a click-and-run GUI. No terminal required.
 
-AMP Manager is a desktop application for managing local development environments on Windows.
+---
 
-Built with React + Neutralino.js, AMP Manager provides a unified interface for:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Amp-Manager/media/refs/heads/main/screenshots/amp-manager-desktop-prototype.jpg" width="100%" height="auto" />
+</p>
+
+## Features
+
+AMP Manager provides a unified interface for:
+
 - Local domain management with automatic SSL certificates
 - Docker container monitoring and control
 - Encrypted credentials and notes storage
 - Visual workflow automation
-- Tunnel services (tuns.sh/pico.sh) integration
+- Tunnel services integration (share local projects)
 
-## Quick Start
+## Activity Timeline
 
-### Prerequisites
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Amp-Manager/media/refs/heads/main/screenshots/amp-manager-desktop-prototype-activity.jpg" width="100%" height="auto" />
+</p>
 
-- Windows 10/11
-- Docker Desktop installed and running
-- Node.js 18+
+## Docker Management
 
-### Development
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Amp-Manager/media/refs/heads/main/screenshots/amp-manager-desktop-prototype-docker.jpg" width="100%" height="auto" />
+</p>
 
-```bash
-# Install dependencies
-npm install
+## First Run Setup
 
-# Start development server (port 3000)
-npm run dev
-```
+1. **Install Docker Desktop** - Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+2. **Install AMP Manager** - Download a release or clone to your drive
 
-### Production Build
+> **IMPORTANT**: After running `npm run build:app`, you MUST run `post-build.bat` to apply the UAC manifest. Without this, the app runs without admin privileges and cannot install SSL certificates or modify the hosts file.
 
-```bash
-# Build for Neutralino
-npm run build
+### Run Docker and Amp Manager
 
-# Output goes to resources/ directory
-# Run amp-portable.exe to launch
-```
+1. **Start Docker Desktop** - Ensure Docker is running (check system tray icon)
+2. **Initialize containers** - Open a terminal in the AMP Manager folder and run:
+   ```
+   docker compose up -d
+   ```
+3. **Launch AMP Manager** - The dashboard will show all systems as "Healthy"
 
-### Building the Executable
+> **Note:** Docker must be running whenever you use AMP Manager. The Dashboard's System Checks section displays the current status. You can also use AMP Manager to launch and control Docker.
 
-The production build requires UAC elevation. See [Contributing Guide](./CONTRIBUTING.md#building-the-application) for complete build steps including the `post-build.bat` process.
+---
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
-| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, DaisyUI |
-| **Backend** | Neutralino.js 6.5, Windows Batch (amp-tasks.bat) |
-| **Storage** | IndexedDB (via idb), Web Crypto for encryption |
-| **Containers** | Docker Compose (Angie/nginx, MariaDB, PHP) |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, DaisyUI |
+| Backend | Neutralino.js 6.5, Windows Batch (amp-tasks.bat) |
+| Storage | JSON Files (users/ folder), Web Crypto for encryption |
+| Containers | Docker Compose (Angie, PHP, MariaDB) |
 
 ## Documentation
 
 | Document | Description |
 |----------|-------------|
-| [Getting Started - Students](./getting-started/for-students.md) | Step-by-step for beginners |
-| [Getting Started - Developers](./getting-started/for-developers.md) | Quick start for devs |
-| [How To](./how-to.md) | Common workflows and feature guides |
-| [API Reference](./api-reference.md) | Complete AMPBridge API |
-| [Component Guide](./component-guide.md) | How to create pages/components |
-| [Troubleshooting Guide](./troubleshooting-guide.md) | Visual decision trees |
-| [Glossary](./glossary.md) | Terms explained |
-| [User Interface](./user-interface.md) | UI tech stack and patterns |
-| [Architecture Overview](./architecture/README.md) | How AMP works under the hood |
-| [State Management](./architecture/state-management.md) | IndexedDB and Zustand patterns |
-| [Workflows & Deployment](./workflows.md) | SSH keys, SFTP, deployment guides |
-| [Troubleshooting](./troubleshooting.md) | Common issues and solutions |
-| [Contributing](./CONTRIBUTING.md) | Developer guide |
-| [Security & Safety Design](./security-design.md) | Why sync runs every login, defense-in-depth |
+| [Core Concepts](./01-Core-Concepts.md) | How AMP works |
+| [For Students](./02-For-Students.md) | Step-by-step for beginners |
+| [For Developers](./02-For-Developers.md) | Quick start for devs |
+| [Architecture](./03-Architecture.md) | System design |
+| [Amp Tasks Reference](./04-Amp-Tasks-Reference.md) | Batch commands |
+| [API Reference](./05-API-Reference.md) | AMPBridge API |
+| [Component Reference](./06-Component-Reference.md) | UI components |
+| [User Interface](./07-User-Interface.md) | UI tech stack |
+| [Security](./08-Security.md) | Security model |
+| [Workflows](./09-Workflows-Deployment.md) | Deployment guides |
+| [Tunneling](./10-Local-Tunneling.md) | Tunnel services |
+| [Contributing](./11-Contributing.md) | Developer guide |
+| [Troubleshooting](./12-Troubleshooting.md) | Common issues |
+| [Glossary](./13-Glossary.md) | Terms explained |
 
 ---
 
-## Security Model
+## Quick Start
 
-AMP Manager implements defense-in-depth with multiple security layers:
+### Prerequisites
 
-```mermaid
-flowchart TD
-    A[User Launches AMP] --> B[UAC Prompt]
-    B --> C[App Runs as Admin]
-    C --> D[NeutralinoJS Runtime]
-    D --> E[Frontend JS]
-    
-    E --> F{nativeAllowList}
-    F -->|Allowed| G[Execute Native API]
-    F -->|Blocked| H[Security Error]
-    
-    E --> I{AMP_TASKS}
-    I -->|Whitelisted| J[amp-tasks.bat]
-    I -->|Not Allowed| K[Task Error]
-    
-    J --> L[Protected Operations]
-    L --> M[Hosts File]
-    L --> N[SSL Certificates]
-    L --> O[Docker Control]
-```
+- Docker Desktop installed and running
+- Windows 10/11
 
-| Layer | Protection | Location |
-|-------|-----------|----------|
-| **UAC** | OS-level admin elevation | Windows system |
-| **nativeAllowList** | Blocks unauthorized Native API calls | `neutralino.config.json` |
-| **AMP_TASKS whitelist** | Only approved commands executable | `public/js/main.js` |
-| **Batch dispatcher** | Controlled command routing | `amp-tasks.bat` |
+### Installation
 
-### Why This Matters
+1. Clone or download AMP Manager
+2. Open terminal in the project folder
+3. Run: `docker compose up -d`
+4. Run: `npm run build:app`
+5. Run: `post-build.bat`
+6. Launch `amp-manager.exe`
 
-AMP Manager runs with elevated privileges (admin). If JavaScript is compromised (XSS), the allowlist prevents the attacker from calling unauthorized Neutralino APIs. The AMP_TASKS whitelist prevents arbitrary command execution.
+### Creating Your First Domain
 
-See [API Reference](../05-API-Reference) for the explicit allowlist.
+1. Open AMP Manager
+2. Click "Add Domain"
+3. Enter domain name (e.g., `mysite`)
+4. Click Create
+
+Your domain is now available at `http://mysite.local` with automatic SSL!
 
 ---
 
-## Architecture Flow
+## Key Concepts
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant R as React UI
-    participant N as NeutralinoJS
-    participant M as main.js
-    participant B as amp-tasks.bat
-    participant D as Docker/Windows
+### Domains
 
-    U->>R: Click Action
-    R->>N: Neutralino.os.execCommand()
-    N->>M: Validate task (AMP_TASKS)
-    M->>B: Execute task
-    B->>D: System operation
-    D-->>B: Result
-    B-->>M: JSON output
-    M-->>N: Response
-    N-->>R: Promise resolved
-    R-->>U: UI Update
-```
+Local domains with automatic SSL. Each domain gets:
+- Auto-created folder in `www/`
+- SSL certificate via mkcert
+- Angie configuration
+- Hosts file entry
+
+### Containers
+
+Docker containers managed by AMP:
+- **Angie** - Web server
+- **PHP** - PHP runtime
+- **MariaDB** - Database
+
+### Encryption
+
+Sensitive data (credentials, notes, settings, workflows, site configs) is encrypted using AES-256-GCM with keys derived from your password.
 
 ---
 
-## Key Features
+## Support
 
-- **Domain Management** - Create local domains with automatic SSL via mkcert
-- **Docker Control** - Monitor and manage Angie, MariaDB, PHP containers
-- **Encrypted Storage** - Secure credentials and sensitive notes
-- **Workflow Automation** - Visual node-based workflow editor
-- **Tunnel Services** - Expose local sites via tuns.sh
+- Issues: [GitHub Issues](https://github.com/amp-manager/amp-manager/issues)
+- Discussions: [GitHub Discussions](https://github.com/amp-manager/amp-manager/discussions)
 
-## Project Structure
-
-```
-amp-manager/
-├── src/                  # React frontend
-│   ├── components/       # UI components
-│   ├── pages/            # Route pages
-│   ├── services/         # Business logic (AMPBridge)
-│   ├── context/          # React contexts
-│   ├── stores/           # Zustand state stores
-│   └── lib/              # Utilities (db, crypto)
-├── amp-tasks.bat         # Windows batch backend
-├── www/                  # Static sites for local domains
-└── resources/            # Production build output
-```
+---
 
 ## License
 
-See [LICENSE](../LICENSE) for details.
+MIT License - See LICENSE file for details.

@@ -8,20 +8,20 @@ How to create new pages, components, and features in AMP Manager.
 
 ```
 src/
-├── components/       # Reusable UI components
-│   ├── layout/       # Layout, Sidebar, Header
-│   ├── domains/      # Domain-related components
-│   ├── databases/    # Database components
-│   ├── settings/     # Settings panels
-│   ├── workflow/     # Workflow editor nodes
-│   └── notes/        # Notes components
-├── pages/            # Route pages (also in components)
-├── services/         # Business logic (AMPBridge, DatabaseService)
-├── context/          # React contexts (Auth, Sync)
-├── hooks/            # Custom hooks (useProjectSync)
-├── stores/           # Zustand stores
-├── lib/              # Utilities (db, crypto)
-└── types/            # TypeScript definitions
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ components/       # Reusable UI components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ layout/       # Layout, Sidebar, Header
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ domains/      # Domain-related components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ databases/    # Database components
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ settings/     # Settings panels
+Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ workflow/     # Workflow editor nodes
+Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ notes/        # Notes components
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ pages/            # Route pages (also in components)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ services/         # Business logic (AMPBridge, DatabaseService)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ context/          # React contexts (Auth, Sync)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ hooks/            # Custom hooks (useProjectSync)
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ stores/           # Zustand stores
+Ã¢âÅÃ¢ââ¬Ã¢ââ¬ lib/              # Utilities (db, crypto)
+Ã¢ââÃ¢ââ¬Ã¢ââ¬ types/            # TypeScript definitions
 ```
 
 ---
@@ -276,7 +276,7 @@ export function SettingsMyFeature() {
   const { user } = useAuth();
   
   const handleSave = async () => {
-    // Save to IndexedDB
+    // Save to JSON files
   };
   
   return (
@@ -450,7 +450,7 @@ npm run lint
 | React Hook | Reusable stateful logic |
 | Zustand Store | UI state, polling settings |
 | React Context | Shared state (Auth, Sync) |
-| IndexedDB | Persistent user data |
+| JSON Storage | Persistent user data |
 
 ---
 
