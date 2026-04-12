@@ -46,6 +46,26 @@ The custom types provide IDE autocomplete for:
 
 ---
 
+## Stability Patterns
+
+AMP Manager uses these patterns to prevent NeutralinoJS backend freeze:
+
+| Pattern | Purpose | Usage |
+|---------|---------|-------|
+| `execWithTimeout()` | Wraps batch calls with 30s timeout | `execWithTimeout('amp-tasks.bat docker.up')` |
+| `execWithRetry()` | Retry on transient IPC failures | `execWithRetry(() => ampBridge.status())` |
+| `startKeepalive()` | Heartbeat (60s) to prevent Windows suspension | Auto-started in main.tsx |
+
+**Why these exist:**
+
+- NeutralinoJS runs on a single-threaded event loop - a hanging `os.execCommand()` blocks everything
+- Windows may suspend "inactive" desktop apps after ~2 minutes
+- Batch commands (Docker, SSL, etc.) can hang indefinitely without timeout
+
+See `src/services/AMPBridge.ts` for implementation.
+
+---
+
 ## Architecture Overview
 
 ```
