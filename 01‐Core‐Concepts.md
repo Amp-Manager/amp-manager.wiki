@@ -34,12 +34,14 @@ graph LR
 
 ```
 index.html
-    Ã¢ââÃ¢ââ¬Ã¢ââ¬ src/main.tsx (Neutralino detection + mock fallback)
-            Ã¢ââÃ¢ââ¬Ã¢ââ¬ src/App.tsx (Router + Providers)
-                    Ã¢ââÃ¢ââ¬Ã¢ââ¬ Pages (Dashboard, Domains, Docker, etc.)
+    +-- src/main.tsx (Neutralino detection + dev mode check)
+        +-- src/App.tsx (Router + Providers)
+            +-- Pages (Dashboard, Domains, Docker, etc.)
 ```
 
-**Key**: `src/main.tsx` detects if running in Neutralino. If not, it creates a mock `window.AMP` object so the UI works in browser for development.
+**Key**: `src/main.tsx` detects: 
+- Neutralino desktop app (uses filesystem storage)
+- Browser dev server at localhost (uses localStorage fallback)
 
 ---
 
@@ -193,4 +195,4 @@ Each step:
 
 ## Next Steps
 
-- [State Management](./03Ã¢â¬ÂState-Management.md) - JSON file storage and Zustand patterns
+- [State Management](./03-State-Management.md) - JSON file storage and Zustand patterns

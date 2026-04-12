@@ -8,20 +8,20 @@ How to create new pages, components, and features in AMP Manager.
 
 ```
 src/
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ components/       # Reusable UI components
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ layout/       # Layout, Sidebar, Header
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ domains/      # Domain-related components
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ databases/    # Database components
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ settings/     # Settings panels
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ workflow/     # Workflow editor nodes
-Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ notes/        # Notes components
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ pages/            # Route pages (also in components)
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ services/         # Business logic (AMPBridge, DatabaseService)
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ context/          # React contexts (Auth, Sync)
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ hooks/            # Custom hooks (useProjectSync)
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ stores/           # Zustand stores
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ lib/              # Utilities (db, crypto)
-Ã¢ââÃ¢ââ¬Ã¢ââ¬ types/            # TypeScript definitions
+|-- components/       # Reusable UI components
+|   |-- layout/       # Layout, Sidebar, Header
+|   |-- domains/      # Domain-related components
+|   |-- databases/    # Database components
+|   |-- settings/     # Settings panels
+|   |-- workflow/     # Workflow editor nodes
+|   |-- notes/        # Notes components
+|-- pages/            # Route pages (also in components)
+|-- services/         # Business logic (AMPBridge, DatabaseService)
+|-- context/          # React contexts (Auth, Sync)
+|-- hooks/            # Custom hooks (useProjectSync)
+|-- stores/           # Zustand stores
+|-- lib/              # Utilities (db, crypto)
+|-- types/            # TypeScript definitions
 ```
 
 ---
@@ -456,7 +456,7 @@ npm run lint
 
 ## See Also
 
-- [CONTRIBUTING.md](./CONTRIBUTING.md) - Code patterns
-- [api-reference.md](./api-reference.md) - Full API docs
-- [for-developers.md](./getting-started/for-developers.md) - Architecture
-- [architecture/state-management.md](./architecture/state-management.md) - State choices
+- [Contributing](./11-Contributing.md) - Code patterns
+- [API Reference](./05-API-Reference.md) - Full API docs
+- [For Developers](./02-For-Developers.md) - Architecture
+- [State Management](./03-State-Management.md) - State choices

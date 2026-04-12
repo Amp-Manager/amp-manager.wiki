@@ -22,18 +22,18 @@ This document describes the UI architecture, components, and patterns used in AM
 
 ```
 src/
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ components/
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ dashboard/        # Dashboard widgets & stats
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ workflow/        # Workflow builder components
-Ã¢ââ   Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ nodes/       # React Flow custom nodes
-Ã¢ââ   Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ Inspector/   # Property inspector panel
-Ã¢ââ   Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ hooks/       # Workflow-specific hooks
-Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ ...
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ pages/               # Route pages
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ context/             # React Context providers
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ stores/              # Zustand stores
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ services/            # OOP backend services
-Ã¢ââÃ¢ââ¬Ã¢ââ¬ types/               # TypeScript definitions
+|-- components/
+|   |-- dashboard/        # Dashboard widgets & stats
+|   |-- workflow/        # Workflow builder components
+|   |   |-- nodes/       # React Flow custom nodes
+|   |   |-- Inspector/   # Property inspector panel
+|   |   |-- hooks/       # Workflow-specific hooks
+|   |   |-- ...
+|-- pages/               # Route pages
+|-- context/             # React Context providers
+|-- stores/              # Zustand stores
+|-- services/            # OOP backend services
+|-- types/               # TypeScript definitions
 ```
 
 ## Styling Patterns
@@ -337,3 +337,9 @@ export function MyComponent({ className, variant = 'primary' }: MyComponentProps
   );
 }
 ```
+
+## See Also
+
+- [Component Reference](./06-Component-Reference.md) - Creating components
+- [State Management](./03-State-Management.md) - Data storage choices
+- [API Reference](./05-API-Reference.md) - Backend services

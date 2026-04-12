@@ -484,8 +484,48 @@ const content = await ampBridge.fs.readTextFile('C:\\amp\\config\\app.conf');
 
 ---
 
+## NeutralinoJS Freeze Prevention
+
+AMP Manager includes safeguards against NeutralinoJS idle freezes:
+
+### `startKeepalive(interval?)`
+
+Starts a heartbeat to prevent the app from hanging during idle periods.
+
+```typescript
+import { startKeepalive } from '@/services/AMPBridge';
+
+// Start heartbeat every 60 seconds (default)
+startKeepalive(60000);
+```
+
+### `execWithTimeout(command, timeout?)`
+
+Execute commands with automatic timeout to prevent hangs.
+
+```typescript
+import { execWithTimeout } from '@/services/AMPBridge';
+
+// Execute with 30 second timeout
+const result = await execWithTimeout('docker ps', 30000);
+```
+
+### `isDevMode()`
+
+Check if running in development mode.
+
+```typescript
+import { isDevMode } from '@/services/AMPBridge';
+
+if (isDevMode()) {
+  console.log('Running in browser dev mode');
+}
+```
+
+---
+
 ## See Also
 
-- [for-developers.md](../getting-started/for-developers.md)
-- [amp-tasks-reference.md](./amp-tasks-reference.md)
-- [CONTRIBUTING.md](./CONTRIBUTING.md)
+- [For Developers](./02-For-Developers.md)
+- [AMP Tasks Reference](./04-Amp-Tasks-Reference.md)
+- [Contributing](./11-Contributing.md)

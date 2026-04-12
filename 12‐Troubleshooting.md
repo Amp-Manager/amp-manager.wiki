@@ -25,7 +25,7 @@ flowchart TD
     
     G --> A
     I --> K{Containers start?}
-    K -->|Yes| L[Ã¢Åâ Fixed]
+    K -->|Yes| L[Fixed]
     K -->|No| M[Check Docker logs]
     
     E --> A
@@ -49,7 +49,7 @@ flowchart TD
     B -->|No| D[Run Sync]
     
     C --> D{Domain loads?}
-    C -->|Yes| E[Ã¢Åâ Check SSL/TLS]
+    C -->|Yes| E[Check SSL/TLS]
     C -->|No| F[Check URL has https]
     
     F --> G{Contains s?}
@@ -99,7 +99,7 @@ flowchart TD
     H --> I
     
     J --> M{Sync works?}
-    M -->|Yes| N[Ã¢Åâ Fixed]
+    M -->|Yes| N[Fixed]
     M -->|No| O[Check firewall]
     
     style F fill:#e3f2fd
@@ -116,7 +116,7 @@ flowchart TD
 flowchart TD
     A[SSL Issues] --> B{CA working?}
     
-    B -->|Don't know| C[Go to Settings Ã¢â â Certificates]
+    B -->|Don't know| C[Go to Settings -> Certificates]
     B -->|No| D[Reset CA]
     B -->|Yes| E[Regenerate SSL]
     
@@ -131,7 +131,7 @@ flowchart TD
     I --> J
     
     J --> L{Works?}
-    L -->|Yes| M[Ã¢Åâ Fixed]
+    L -->|Yes| M[Fixed]
     L -->|No| N[Check mkcert]
     
     style D fill:#e3f2fd
@@ -199,7 +199,7 @@ flowchart TD
 
 | Cause | Solution |
 |-------|----------|
-| Not running as admin | Right-click amp-portable.exe Ã¢â â Run as administrator |
+| Not running as admin | Right-click amp-portable.exe -> Run as administrator |
 
 ### "SSL certificate invalid"
 
@@ -219,7 +219,7 @@ When creating a new domain, you get:
 | Cause | Solution |
 |-------|----------|
 | App built without UAC manifest | If you built manually, run `post-build.bat` after `npm run build:app` |
-| App not running as admin | Right-click amp-manager.exe Ã¢â â "Run as administrator" |
+| App not running as admin | Right-click amp-manager.exe -> "Run as administrator" |
 | Using release from GitHub | Releases already have UAC - run as admin |
 
 **Why this happens**: Installing SSL certificates (via mkcert) requires admin privileges. The post-build script applies a UAC manifest that enables this.
@@ -262,7 +262,7 @@ caStatus
 
 If the decision trees don't help:
 
-1. **Check logs**: Open DevTools (F12) Ã¢â â Console
+1. **Check logs**: Open DevTools (F12) -> Console
 2. **Check Docker logs**: `docker logs container_name`
 3. **Search existing issues**: [GitHub Issues](link)
 4. **Ask in community**: [Forum/Discord](link)
@@ -280,12 +280,6 @@ If the decision trees don't help:
 
 ---
 
-# Troubleshooting
-
-Common issues and solutions for AMP Desktop.
-
----
-
 ## Docker Issues
 
 ### Docker Shows "FAIL" in Dashboard
@@ -297,7 +291,7 @@ Common issues and solutions for AMP Desktop.
 **Solution**:
 1. Open Docker Desktop and verify it's running (green icon in system tray)
 2. If Docker is starting, wait 30 seconds for full initialization
-3. If Docker appears stuck, right-click tray icon Ã¢â â Restart Docker
+3. If Docker appears stuck, right-click tray icon -> Restart Docker
 4. Click the refresh button on the AMP dashboard
 
 **Why AMP shows this**: AMP checks Docker status with a 5-second timeout. If Docker doesn't respond in time, AMP reports FAIL to indicate Docker needs attention.
@@ -364,7 +358,7 @@ Common issues and solutions for AMP Desktop.
 **Symptom**: Dashboard shows SSL certificate validation failed for domains.
 
 **Solution**:
-1. Go to Settings Ã¢â â Certificates
+1. Go to Settings -> Certificates
 2. Click "Regenerate All SSL"
 3. Wait for regeneration to complete
 4. Refresh dashboard
@@ -376,7 +370,7 @@ Common issues and solutions for AMP Desktop.
 **Symptom**: mkcert errors or certificate generation fails.
 
 **Solution**:
-1. Go to Settings Ã¢â â Certificates
+1. Go to Settings -> Certificates
 2. Check CA status
 3. If needed, click "Reset CA" to reinstall the certificate authority
 4. Regenerate SSL certificates
@@ -387,7 +381,7 @@ Common issues and solutions for AMP Desktop.
 
 - **Restart Docker** - Solves most issues (Docker stuck, containers not responding)
 - **Refresh Dashboard** - Click the refresh button to re-run system checks
-- **Check Logs** - AMP logs errors to browser console (F12 Ã¢â â Console)
+- **Check Logs** - AMP logs errors to browser console (F12 -> Console)
 - **AMP is resilient** - Even if sync fails, you can continue using the app
 
 ---
@@ -428,8 +422,6 @@ Common issues and solutions for AMP Desktop.
 
 ## See Also
 
-- [troubleshooting.md](./troubleshooting.md) - Detailed text guide
-- [for-students.md](./getting-started/for-students.md) - Beginner setup
-- [security-design.md](./security-design.md) - Why sync runs every login
-
-
+- [Home](./Home.md) - Overview
+- [For Students](./02-For-Students.md) - Beginner setup
+- [Security Design](./08-Security.md) - Why sync runs every login

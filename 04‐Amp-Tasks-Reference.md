@@ -356,5 +356,5 @@ All errors return:
 
 ## See Also
 
-- [Workflows & Deployment](../workflows.md)
-- [Security Model](../README.md#security-model)
+- [Workflows & Deployment](./09-Workflows-Deployment.md)
+- [Security Model](./08-Security.md)

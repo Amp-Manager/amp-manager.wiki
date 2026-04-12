@@ -200,19 +200,19 @@ docs: update troubleshooting guide
 
 ```
 amp-manager/
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ src/
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ components/     # React UI components
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ pages/          # Route pages
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ services/       # Business logic (AMPBridge)
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ context/        # React contexts
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ stores/         # Zustand state stores
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ hooks/          # Custom React hooks
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ lib/            # Utilities (db, crypto)
-Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ types/          # TypeScript types
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ public/js/          # Frontend bridge (main.js)
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ docs/               # Documentation
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ amp-tasks.bat       # Windows batch backend
-Ã¢ââÃ¢ââ¬Ã¢ââ¬ neutralino.config.json
+|-- src/
+|   |-- components/     # React UI components
+|   |-- pages/         # Route pages
+|   |-- services/      # Business logic (AMPBridge)
+|   |-- context/       # React contexts
+|   |-- stores/        # Zustand state stores
+|   |-- hooks/         # Custom React hooks
+|   |-- lib/           # Utilities (db, crypto)
+|   |-- types/         # TypeScript types
+|   |-- public/js/     # Frontend bridge (main.js)
+|   |-- docs/          # Documentation
+|   |-- amp-tasks.bat   # Windows batch backend
++-- neutralino.config.json
 ```
 
 ---
@@ -236,7 +236,7 @@ The application requires UAC (User Account Control) elevation to function. Follo
    - Run `post-build.bat` - this uses ResourceHacker to embed the admin manifest into the executable
    - Without this, the app cannot access hosts file, create SSL certificates, or control Docker
 
-> –Â —¸Â **IMPORTANT**: Step 4 is required! Without running `post-build.bat`, the app runs without admin privileges.
+> **IMPORTANT**: Step 4 is required! Without running `post-build.bat`, the app runs without admin privileges.
 
 ### Why UAC is Required
 
@@ -266,14 +266,14 @@ AMP Manager needs administrator privileges to:
 
 When adding new features:
 
-1. **New Neutralino API?** Ã¢â â Update `nativeAllowList` in `neutralino.config.json`
-2. **New batch command?** Ã¢â â Add to `AMP_TASKS` whitelist in `public/js/main.js`
-3. **Sensitive data?** Ã¢â â Use JSON storage with encryption (see `src/lib/db.ts`)
+1. **New Neutralino API?** -> Update `nativeAllowList` in `neutralino.config.json`
+2. **New batch command?** -> Add to `AMP_TASKS` whitelist in `public/js/main.js`
+3. **Sensitive data?** -> Use JSON storage with encryption (see `src/lib/db.ts`)
 
 ---
 
 ## Questions?
 
 - Open an issue for bugs or feature requests
-- Check [docs/README.md](../docs/README.md) for overview
-- See [docs/troubleshooting.md](../docs/troubleshooting.md) for common issues
+- Check [Home](./Home.md) for overview
+- See [Troubleshooting](./12-Troubleshooting.md) for common issues

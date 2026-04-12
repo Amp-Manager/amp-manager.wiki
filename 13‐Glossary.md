@@ -12,7 +12,7 @@ A local website address. Like `google.com` on the internet, but `.local` domains
 
 **Example:** `myproject.local`
 
-**Related:** [Create a domain in AMP](./getting-started/for-students.md#creating-your-first-site)
+**Related:** [Create a domain in AMP](./02-For-Students.md#creating-your-first-site)
 
 ---
 
@@ -22,8 +22,8 @@ A security certificate that enables HTTPS (secure connections). It proves your s
 
 **Visual:**
 ```
-http://mysite.local    Ã¢â â  Unsecure (red warning)
-https://mysite.local   Ã¢â â  Secure (green lock)
+http://mysite.local    ->  Unsecure (red warning)
+https://mysite.local   ->  Secure (green lock)
 ```
 
 ---
@@ -39,7 +39,7 @@ The process AMP runs on every login to verify your environment is working correc
 4. Domains are registered
 5. Database is up to date
 
-**Why it runs every login:** See [security-design.md](./security-design.md)
+**Why it runs every login:** See [Security Design](./08-Security.md)
 
 ---
 
@@ -86,7 +86,7 @@ A stored username/password or SSH key for external services.
 - API Keys
 - Database passwords
 
-**Stored:** Encrypted in JSON files (`data/credentials_{user}.json`)
+**Stored:** Encrypted in JSON files (`users/user_{username}/credentials.json`)
 
 ---
 
@@ -99,7 +99,7 @@ A text note in AMP, optionally encrypted for sensitive information.
 - Tag with sites
 - Rich markdown support
 
-**Stored:** Encrypted in JSON files (`data/notes_{user}.json`)
+**Stored:** Encrypted in JSON files (`users/user_{username}/notes.json`)
 
 ---
 
@@ -109,7 +109,7 @@ A label you can add to sites, notes, databases for organization.
 
 **Example:** `["portfolio", "client-work", "testing"]`
 
-**Stored:** JSON file (`data/tags.json`)
+**Stored:** JSON file (`users/user_{username}/tags.json`)
 
 ---
 
@@ -117,28 +117,24 @@ A label you can add to sites, notes, databases for organization.
 
 ### JSON Storage
 
-AMP Manager's primary storage system using JSON files in the `users/` folder (path: `users/user_{username}/`).
+AMP Manager's primary storage system using JSON files in the `users/user_{username}/` folder.
 
-**Used in AMP for:**
-- Sites (`users/user_{username}/sites.json`)
-- Notes (`users/user_{username}/notes.json`) - encrypted
-- Credentials (`users/user_{username}/credentials.json`) - encrypted
-- Workflows (`users/user_{username}/workflows.json`) - encrypted
-- Settings (`users/user_{username}/settings.json`) - encrypted
-- Site configs (`users/user_{username}/site_configs.json`) - encrypted
-- Domain status (`users/user_{username}/domain_status.json`)
-- Activity logs (`users/user_{username}/activity_logs.json`)
-- Tags (`users/user_{username}/tags.json`)
-- Tunnels (`users/user_{username}/tunnels.json`)
-- Databases (`users/user_{username}/databases.json`)
-
-### IndexedDB (Deprecated)
-
-Previously used for persistent storage. Now replaced by JSON files.
-
-**Migration:** All IndexedDB data has been migrated to JSON files in the `users/` folder.
-
----
+**Files in `users/user_{username}/`:**
+| File | Purpose | Encrypted |
+|------|---------|----------|
+| `user.json` | Auth (salt + validation) | No |
+| `sites.json` | Domain configurations | No |
+| `notes.json` | Notes | Yes |
+| `credentials.json` | SSH keys, passwords | Yes |
+| `workflows.json` | Automation workflows | Yes |
+| `settings.json` | User settings | Yes |
+| `site_configs.json` | Config backups | Yes |
+| `domain_status.json` | Domain health | No |
+| `activity_logs.json` | Activity history | No |
+| `tags.json` | Tags | No |
+| `tunnels.json` | Active tunnels | No |
+| `databases.json` | Database metadata | No |
+| `databases_cache.json` | Database cache | No |
 
 ### Zustand
 
@@ -266,20 +262,21 @@ A security setting in Neutralino that controls which APIs JavaScript can call.
 
 | Term | Simple Definition | Where to Learn |
 |------|-------------------|----------------|
-| Domain | Local website address | [for-students.md](./getting-started/for-students.md) |
-| SSL | Secure HTTPS | [for-students.md](./getting-started/for-students.md) |
-| Sync | Environment check | [security-design.md](./security-design.md) |
-| Container | Isolated service | [for-students.md](./getting-started/for-students.md) |
-| Workflow | Automation tool | [workflows.md](./workflows.md) |
-| Credential | Saved auth data | [workflows.md](./workflows.md) |
-| JSON Storage | File-based persistence | [state-management.md](./03Ã¢â¬ÂState-Management.md) |
-| Neutralino | Desktop runtime | [for-developers.md](./getting-started/for-developers.md) |
+| Domain | Local website address | [For Students](./02-For-Students.md) |
+| SSL | Secure HTTPS | [For Students](./02-For-Students.md) |
+| Sync | Environment check | [Security Design](./08-Security.md) |
+| Container | Isolated service | [For Students](./02-For-Students.md) |
+| Workflow | Automation tool | [Workflows](./09-Workflows-Deployment.md) |
+| Credential | Saved auth data | [Workflows](./09-Workflows-Deployment.md) |
+| JSON Storage | File-based persistence | [State Management](./03-State-Management.md) |
+| Neutralino | Desktop runtime | [For Developers](./02-For-Developers.md) |
 
 ---
 
 ## See Also
 
-- [for-students.md](./getting-started/for-students.md) - Beginner guide
-- [for-developers.md](./getting-started/for-developers.md) - Developer guide
-- [workflows.md](./workflows.md) - Deployment workflows
-- [security-design.md](./security-design.md) - Security details
+- [For Students](./02-For-Students.md) - Beginner guide
+- [For Developers](./02-For-Developers.md) - Developer guide
+- [Workflows & Deployment](./09-Workflows-Deployment.md) - Deployment workflows
+- [Security Design](./08-Security.md) - Security details
+- [State Management](./03-State-Management.md) - Data storage

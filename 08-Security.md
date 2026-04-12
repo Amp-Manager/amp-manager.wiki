@@ -32,7 +32,7 @@ flowchart TD
 
 ### Why Not Cache?
 
-Caching would be faster, but students wouldn't notice:
+caching would be faster, but students wouldn't notice:
 - Docker stopped running
 - CA certificate expired
 - Domain configs broken
@@ -79,8 +79,8 @@ Caching would be faster, but students wouldn't notice:
 - Catches missing tools before they cause issues
 
 **Toast Messages:**
-- Docker not running Ã¢â â "Open Docker Desktop to manage your local sites"
-- CA missing Ã¢â â "Install CA in Settings to enable SSL"
+- Docker not running -> "Open Docker Desktop to manage your local sites"
+- CA missing -> "Install CA in Settings to enable SSL"
 
 ---
 
@@ -179,7 +179,7 @@ AMP runs with elevated privileges (admin rights from UAC). If JavaScript is comp
 
 ### JSON File Storage (users/ folder)
 
-All user data is stored in the `users/` folder. Path uses prefix `user_` to avoid conflicts with MariaDB databases:
+All user data is stored in the `users/user_{username}/` folder. The `user_` prefix avoids conflicts with MariaDB databases:
 
 | File | Content | Encrypted? |
 |------|---------|-----------|
@@ -191,11 +191,11 @@ All user data is stored in the `users/` folder. Path uses prefix `user_` to avoi
 | `users/user_{username}/domain_status.json` | Domain health status | No |
 | `users/user_{username}/databases.json` | Database metadata | No |
 | `users/user_{username}/databases_cache.json` | Database cache | No |
-| `users/user_{username}/notes.json` | Notes | Ã¢Åâ¦ YES |
-| `users/user_{username}/credentials.json` | Credentials | Ã¢Åâ¦ YES |
-| `users/user_{username}/settings.json` | User settings | Ã¢Åâ¦ YES |
-| `users/user_{username}/workflows.json` | Workflows | Ã¢Åâ¦ YES |
-| `users/user_{username}/site_configs.json` | Config backups | Ã¢Åâ¦ YES |
+| `users/user_{username}/notes.json` | Notes | YES |
+| `users/user_{username}/credentials.json` | Credentials | YES |
+| `users/user_{username}/settings.json` | User settings | YES |
+| `users/user_{username}/workflows.json` | Workflows | YES |
+| `users/user_{username}/site_configs.json` | Config backups | YES |
 | `config.json` | App settings (lastUser only) | No |
 
 ### Why JSON Files?
@@ -227,13 +227,13 @@ All user data is stored in the `users/` folder. Path uses prefix `user_` to avoi
 
 ### Built-in Backup
 
-Located in **Settings Ã¢â â Backup/Restore**:
+Located in **Settings -> Backup/Restore**:
 - **Export:** Copies `users/` folder to ZIP file
 - **Import:** Restores from backup ZIP
 
 ### Factory Restore
 
-Located in **Docker Ã¢â â Config Recovery**:
+Located in **Docker -> Config Recovery**:
 - **Factory:** Original config files from Step 1
 - **Snapshots:** Manual backups before destructive operations
 
@@ -248,12 +248,10 @@ AMP Manager provides a complete data wipe function for testing or reset scenario
 **Function:** `deleteUserData(username)` in `src/lib/db.ts`
 
 **What it deletes:**
-- IndexedDB (legacy cleanup)
-- User-specific JSON files: `{username}.json`, `settings_{user}.json`, `tunnels_{user}.json`, `activity_logs_{user}.json`, `credentials_{user}.json`, `notes_{user}.json`
-- Global JSON files: `sites.json`, `tags.json`, `site_configs.json`, `workflows.json`, `domain_status.json`
+- User-specific JSON files in `users/user_{username}/`
 - Updates `config.json` to clear `lastUser`
 
-**Location in UI:** Settings Ã¢â â Dangerous Zone Ã¢â â "Delete All Data"
+**Location in UI:** Settings -> Account -> "Delete All Data"
 
 **Use cases:**
 - Complete app reset for fresh start
@@ -272,7 +270,7 @@ AMP Manager provides a complete data wipe function for testing or reset scenario
 | Factory backup | One-click restore |
 | Always validates | Catches problems early |
 | Defense-in-depth | Limits damage from attacks |
-| Per-user DB | Data isolation |
+| Per-user JSON | Data isolation |
 
 This design prioritizes **learning safety** over **performance**, making it ideal for students and junior developers.
 
@@ -280,6 +278,7 @@ This design prioritizes **learning safety** over **performance**, making it idea
 
 ## See Also
 
-- [Architecture Overview](./architecture/README.md)
-- [amp-tasks Reference](./amp-tasks-reference.md)
-- [Troubleshooting](./troubleshooting.md)
+- [Architecture Overview](./03-Architecture.md)
+- [AMP Tasks Reference](./04-Amp-Tasks-Reference.md)
+- [State Management](./03-State-Management.md)
+- [Troubleshooting](./12-Troubleshooting.md)

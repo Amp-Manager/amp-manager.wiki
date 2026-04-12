@@ -7,7 +7,7 @@ Two things you need to understand:
 
 ---
 
-## 1. Command Flow (UI Ã¢â â System)
+## 1. Command Flow (UI -> System)
 
 ```mermaid
 flowchart LR
@@ -46,7 +46,7 @@ flowchart LR
 
 ---
 
-## 2. Data Flow (Docker Ã¢â â Your Files)
+## 2. Data Flow (Docker -> Your Files)
 
 ```mermaid
 flowchart TB
@@ -83,9 +83,9 @@ flowchart TB
 
 ## Why This Matters
 
-- **Your code is in `www/`** Ã¢â¬â edit in VS Code, changes appear in PHP container
-- **Your configs are in `config/`** Ã¢â¬â modify angie.conf, Angie reloads
-- **Your data is in `data/`** Ã¢â¬â database survives container restarts
+- **Your code is in `www/`** - edit in VS Code, changes appear in PHP container
+- **Your configs are in `config/`** - modify angie.conf, Angie reloads
+- **Your data is in `data/`** - database survives container restarts
 
 ---
 
@@ -93,20 +93,20 @@ flowchart TB
 
 ```
 amp-manager/
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ amp-tasks.bat      # Handles UI commands
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ docker-compose.yml # Defines containers
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ config/            # Shared with containers
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ angie-sites/   # Per-domain configs
-Ã¢ââ   Ã¢âÅÃ¢ââ¬Ã¢ââ¬ certs/         # SSL certificates
-Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ mkcert.exe     # SSL generator
-Ã¢âÅÃ¢ââ¬Ã¢ââ¬ www/               # Your websites (edit here!)
-Ã¢ââ   Ã¢ââÃ¢ââ¬Ã¢ââ¬ example.local/
-Ã¢ââÃ¢ââ¬Ã¢ââ¬ data/              # Database files
+|-- amp-tasks.bat      # Handles UI commands
+|-- docker-compose.yml # Defines containers
+|-- config/            # Shared with containers
+|   |-- angie-sites/   # Per-domain configs
+|   |-- certs/         # SSL certificates
+|   |-- mkcert.exe     # SSL generator
+|-- www/               # Your websites (edit here!)
+|   |-- example.local/
+|-- data/              # Database files
 ```
 
 ---
 
 ## Related Docs
 
-- [amp-tasks-reference](../amp-tasks-reference.md) Ã¢â¬â All available commands
-- [Workflows & Deployment](../workflows.md) Ã¢â¬â SSH, SFTP, deployment
+- [amp-tasks-reference](./04-Amp-Tasks-Reference.md) - All available commands
+- [Workflows & Deployment](./09-Workflows-Deployment.md) - SSH, SFTP, deployment
