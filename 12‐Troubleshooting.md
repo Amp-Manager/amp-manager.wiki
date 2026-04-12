@@ -6,6 +6,24 @@ Visual decision trees to help diagnose and fix common issues.
 
 ## Quick Decision Trees
 
+
+### Neutralinojs Idle Freeze
+
+```mermaid
+graph TD
+    A[App freezes after 30min idle] --> B{Check neutralino.log};
+    B -->|Contains 'serverOffline'| C[Add serverOffline handler + reload];
+    B -->|Contains 'execCommand timeout'| D[Wrap batch calls with timeout];
+    B -->|No errors, just silent freeze| E[Add heartbeat + check Windows power settings];
+    C --> F[Test: idle 30+ min];
+    D --> F;
+    E --> F;
+    F -->|Still freezes| G[Enable --debug + share logs];
+    F -->|Works| H[✅ Ship fix];
+```
+
+---
+
 ### Docker Issues
 
 ```mermaid
